@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cyber-bg: #0a0a1a;
+  --color-cyber-surface: #12122a;
+  --color-cyber-border: #1e1e3f;
+  --color-cyber-neon-pink: #ff2d95;
+  --color-cyber-neon-cyan: #00f0ff;
+  --color-cyber-neon-green: #39ff14;
+  --color-cyber-neon-yellow: #ffe600;
+  --color-cyber-neon-purple: #b026ff;
+  --color-cyber-text: #e0e0ff;
+  --color-cyber-text-dim: #7a7a9e;
+  --color-cyber-card: #16163a;
+  --color-cyber-input: #1a1a40;
+  --color-cyber-danger: #ff4444;
+  --color-cyber-success: #39ff14;
+}
+
+body {
+  background: var(--color-cyber-bg);
+  color: var(--color-cyber-text);
+  font-family: "Geist", system-ui, -apple-system, sans-serif;
+}
+
+/* Neon glow effects */
+.glow-pink {
+  box-shadow: 0 0 15px rgba(255, 45, 149, 0.3),
+    0 0 30px rgba(255, 45, 149, 0.1);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3), 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3), 0 0 30px rgba(57, 255, 20, 0.1);
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 10px rgba(255, 45, 149, 0.5);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* Scanline overlay */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.05) 2px,
+    rgba(0, 0, 0, 0.05) 4px
+  );
+  pointer-events: none;
+}
+
+/* Grid background pattern */
+.cyber-grid {
+  background-image: linear-gradient(
+      rgba(30, 30, 63, 0.4) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(30, 30, 63, 0.4) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyber-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-neon-cyan);
+}
